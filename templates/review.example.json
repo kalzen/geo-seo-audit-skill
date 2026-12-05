@@ -1,0 +1,53 @@
+{
+  "lang": "vi",
+  "client": "Tên khách hàng",
+  "agency": {
+    "name": "Tên agency",
+    "logo": "agency-logo.png",
+    "color": "#1f3a5f",
+    "contact": "website · hotline"
+  },
+  "summary": "3–5 câu cho chủ doanh nghiệp: điểm mạnh thật, 2–3 vấn đề lớn nhất và hậu quả, điều chưa đo được.",
+  "top_actions": [
+    {
+      "title": "Khai báo doanh nghiệp bằng JSON-LD ở trang chủ",
+      "why": "Trang chủ không có JSON-LD nào; 12/14 trang không có dữ liệu có cấu trúc. Biểu tượng TikTok ở chân trang trỏ về trang chủ tiktok.com thay vì kênh của Highlands.",
+      "how": "Chèn fixes/organization.jsonld vào <head> trang chủ (đã có tên, logo, hotline 19001755 và 3 kênh mạng xã hội lấy từ chính site); thêm link TikTok thật vào sameAs và sửa link ở chân trang.",
+      "effort": "S",
+      "impact": "Cao",
+      "owner": "Dev",
+      "checks": [
+        "G6",
+        "S1"
+      ]
+    }
+  ],
+  "overrides": [
+    {
+      "page": "https://site.vn/",
+      "id": "G1",
+      "status": "pass",
+      "note": "Đoạn mở đầu nói rõ dịch vụ, khu vực"
+    },
+    {
+      "page": "*",
+      "id": "T3",
+      "status": "pass",
+      "note": "Trang Hỗ trợ đóng vai trò liên hệ"
+    },
+    {
+      "page": "site",
+      "id": "X4",
+      "status": "unknown",
+      "note": "Chờ chủ site xem cài đặt Cloudflare"
+    }
+  ],
+  "ai_prompts": [
+    "Câu hỏi chung về loại hình, không nêu thương hiệu",
+    "Câu so sánh với đối thủ",
+    "Câu hỏi thẳng về thương hiệu"
+  ],
+  "extra_unknowns": [
+    "Backlink, Search Console, Analytics: không truy cập."
+  ]
+}

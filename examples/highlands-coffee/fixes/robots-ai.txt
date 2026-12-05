@@ -1,0 +1,25 @@
+# Add to robots.txt. Search/answer crawlers decide whether the site can be cited.
+# Training crawlers are a business choice: Allow or Disallow, both are valid.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Training (choose):
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://www.highlandscoffee.com.vn/sitemap.xml
+
+# If a CDN/WAF (Cloudflare, etc.) blocks bots, robots.txt alone is not enough:
+# allow verified search/answer bots in the firewall's bot settings too.

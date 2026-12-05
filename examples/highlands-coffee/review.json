@@ -1,0 +1,95 @@
+{
+  "lang": "vi",
+  "client": "Highlands Coffee",
+  "agency": {
+    "name": "Magentic",
+    "logo": "agency-logo.png",
+    "color": "#b84a24",
+    "contact": "magentic.vn · Bản demo, không có quan hệ với Highlands Coffee"
+  },
+  "summary": "Nền kỹ thuật cơ bản của site ổn: cả 14 trang kiểm tra đều trả 200, chạy HTTPS, có canonical đúng, http chuyển 301 sang https và robots.txt không chặn bot AI nào. Vấn đề lớn nhất với một chuỗi cửa hàng là trang Hệ thống cửa hàng: trong HTML gốc chỉ có dòng \"Tìm được 0 quán\", danh sách quán chỉ hiện sau khi chạy JavaScript, nên bot AI không chạy JavaScript sẽ không thấy quán nào. Trang chủ chưa khai báo doanh nghiệp bằng dữ liệu có cấu trúc, site không có sitemap, và 6/14 trang thiếu thẻ H1 do template. Tường lửa Cloudflare trả lỗi 403 cho mọi user-agent mang tên bot, kể cả Googlebot giả; cần xem cài đặt bot trên Cloudflare mới biết bot AI thật có vào được không.",
+  "top_actions": [
+    {
+      "title": "Đưa danh sách cửa hàng vào HTML, mỗi quán một trang",
+      "why": "HTML gốc của /vn/he-thong-cua-hang.html ghi \"Tìm được 0 quán\": danh sách chỉ tải bằng JavaScript. Khi khách hỏi AI \"Highlands gần nhất ở quận 3\", site không cung cấp được dữ liệu nào cho bot không chạy JavaScript.",
+      "how": "Render sẵn danh sách quán theo tỉnh/quận phía máy chủ, mỗi quán một URL có địa chỉ, giờ mở cửa, tiện ích (wifi, thanh toán thẻ) và JSON-LD CafeOrCoffeeShop; đưa các URL này vào sitemap.",
+      "effort": "L",
+      "impact": "Cao",
+      "owner": "Dev",
+      "checks": ["O9", "G1"]
+    },
+    {
+      "title": "Kiểm tra cài đặt bot trên Cloudflare",
+      "why": "Trình duyệt thường nhận HTTP 200, nhưng mọi user-agent bot (OAI-SearchBot, PerplexityBot, ClaudeBot, GPTBot, Googlebot) đều nhận 403; trình duyệt headless bị trang \"Attention Required\". Bot thật xác minh bằng IP có thể vẫn vào được, chưa kết luận được.",
+      "how": "Vào Cloudflare → Security → Bots / AI Crawl Control: bảo đảm OAI-SearchBot, Claude-SearchBot, PerplexityBot, Googlebot, Bingbot được phép; xem log 7 ngày có request của các bot này với mã 200 không. Dùng fixes/robots-ai.txt cho phần robots.txt.",
+      "effort": "S",
+      "impact": "Cao",
+      "owner": "Dev / IT",
+      "checks": ["X4", "X9"]
+    },
+    {
+      "title": "Khai báo doanh nghiệp bằng JSON-LD ở trang chủ",
+      "why": "Trang chủ không có JSON-LD nào; 12/14 trang không có dữ liệu có cấu trúc. Biểu tượng TikTok ở chân trang trỏ về trang chủ tiktok.com thay vì kênh của Highlands.",
+      "how": "Chèn fixes/organization.jsonld vào <head> trang chủ (đã có tên, logo, hotline 19001755 và 3 kênh mạng xã hội lấy từ chính site); thêm link TikTok thật vào sameAs và sửa link ở chân trang.",
+      "effort": "S",
+      "impact": "Cao",
+      "owner": "Dev",
+      "checks": ["G6", "S1"]
+    },
+    {
+      "title": "Tạo sitemap.xml",
+      "why": "Không tìm thấy sitemap ở /sitemap.xml, /sitemap_index.xml, /wp-sitemap.xml và robots.txt không khai báo sitemap.",
+      "how": "Sinh sitemap gồm trang sản phẩm, tin tức và trang từng cửa hàng; thêm dòng Sitemap: vào robots.txt và gửi trong Google Search Console, Bing Webmaster Tools.",
+      "effort": "S",
+      "impact": "Vừa",
+      "owner": "Dev",
+      "checks": ["X2"]
+    },
+    {
+      "title": "Sửa template: H1 và thẻ chia sẻ",
+      "why": "6/14 trang không có H1 (trang chủ, Thực đơn, Cà phê, Hệ thống cửa hàng, bản tiếng Anh); 12/14 trang thiếu og:title, og:description, og:image nên link chia sẻ lên Facebook, Zalo hiển thị thiếu ảnh và mô tả.",
+      "how": "Thêm một H1 nêu chủ đề trang vào template trang chủ và trang danh mục; sinh thẻ Open Graph từ tiêu đề, mô tả và ảnh đại diện của từng trang.",
+      "effort": "M",
+      "impact": "Vừa",
+      "owner": "Dev",
+      "checks": ["O3", "O7"]
+    },
+    {
+      "title": "Viết đoạn mở đầu và mô tả riêng cho từng trang",
+      "why": "Ba trang Cà phê, Cà phê truyền thống và PhinĐi mở đầu bằng cùng một đoạn về văn hóa phin; 6 trang dùng chung mô tả meta; trang Dịch vụ tiếng Việt có mô tả tiếng Anh, trang Nghề nghiệp có lỗi chính tả \"Start a career wit\"; tiêu đề trang PhinĐi viết không dấu.",
+      "how": "Mỗi trang mở đầu bằng 1–2 câu nói rõ sản phẩm của trang (là gì, khác gì, giá từ bao nhiêu); thêm 3–5 câu hỏi khách hay hỏi. Viết lại tiêu đề, mô tả trong fixes/titles-descriptions.csv.",
+      "effort": "M",
+      "impact": "Vừa",
+      "owner": "Nội dung",
+      "checks": ["G1", "G3", "O2", "X8"]
+    }
+  ],
+  "overrides": [
+    {"page": "https://www.highlandscoffee.com.vn/vn/ca-phe.html", "id": "G1", "status": "warn", "note": "Đoạn mở đầu giống hệt 2 trang khác, nói chung về văn hóa phin"},
+    {"page": "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html", "id": "G1", "status": "warn", "note": "Đoạn mở đầu giống hệt 2 trang khác, nói chung về văn hóa phin"},
+    {"page": "https://www.highlandscoffee.com.vn/vn/phindi-ca-phe-phin-the-he-moi.html", "id": "G1", "status": "warn", "note": "Đoạn mở đầu giống hệt 2 trang khác, chưa nói PhinĐi là gì"},
+    {"page": "https://www.highlandscoffee.com.vn/vn/ca-phe-dong-goi-1521446860.html", "id": "G1", "status": "fail", "note": "Không có đoạn giới thiệu cà phê đóng gói; đoạn dài đầu tiên thuộc mục Bánh mì que"},
+    {"page": "https://www.highlandscoffee.com.vn/en/customer-service.html", "id": "G1", "status": "warn", "note": "Câu mời góp ý, chưa nói trang dùng để liên hệ/hotline"},
+    {"page": "https://www.highlandscoffee.com.vn/vn/dich-vu.html", "id": "G1", "status": "warn", "note": "Câu mời góp ý, chưa nói trang dùng để liên hệ/hotline"},
+    {"page": "https://www.highlandscoffee.com.vn/vn/nghe-nghiep.html", "id": "G1", "status": "pass", "note": "Nói rõ đây là trang tuyển dụng"},
+    {"page": "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang.html", "id": "O9", "status": "fail", "note": "HTML gốc ghi \"Tìm được 0 quán\", danh sách chỉ tải bằng JavaScript"},
+    {"page": "*", "id": "T3", "status": "pass", "note": "Trang Hỗ trợ (/vn/dich-vu.html) có ở menu, đóng vai trò liên hệ"}
+  ],
+  "ai_prompts": [
+    "Quán cà phê nào gần ga Sài Gòn mở cửa trước 7 giờ sáng?",
+    "Chuỗi cà phê nào ở Việt Nam có nhiều cửa hàng nhất?",
+    "Highlands Coffee có giao hàng không, gọi số nào?",
+    "Highlands Coffee gần nhất ở quận 3 TP.HCM ở đâu?",
+    "Cà phê phin đóng gói nào ngon để làm quà?",
+    "PhinĐi của Highlands là gì, khác cà phê phin thường thế nào?",
+    "So sánh giá Highlands Coffee và Phúc Long",
+    "Quán cà phê nào có wifi miễn phí và thanh toán thẻ ở Hà Nội?",
+    "Highlands Coffee tuyển dụng nhân viên pha chế như thế nào?",
+    "Thương hiệu cà phê Việt nào có cà phê sữa lon?"
+  ],
+  "extra_unknowns": [
+    "Trang Tin tức không có link tới bài viết trong HTML gốc, nên mẫu không có bài viết nào; tác giả và ngày đăng bài (T1, T2) chưa kiểm được.",
+    "Backlink, dữ liệu Google Search Console và Analytics, log máy chủ: không truy cập.",
+    "Việc ChatGPT, Perplexity, Gemini có nhắc tới Highlands Coffee hay không: không đo; dùng bảng câu hỏi để tự kiểm tra."
+  ]
+}

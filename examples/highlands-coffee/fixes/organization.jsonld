@@ -1,0 +1,16 @@
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Highlands Coffee",
+  "url": "https://www.highlandscoffee.com.vn/",
+  "logo": "https://www.highlandscoffee.com.vn/vnt_upload/weblink/red_BG_logo800.png",
+  "description": "Highlands Coffee - Thương Hiệu Cà Phê Tự Hào Sinh Ra Từ Đất Việt",
+  "telephone": "19001755",
+  "sameAs": [
+    "https://www.facebook.com/highlandscoffeevietnam/",
+    "https://www.instagram.com/highlandscoffeevietnam/",
+    "https://www.youtube.com/channel/UCHEqa2uTf8uXrGWrnU3ThgA"
+  ]
+}
+</script>

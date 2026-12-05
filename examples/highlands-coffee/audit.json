@@ -1,0 +1,3338 @@
+{
+ "tool": {
+  "name": "geo-seo-audit",
+  "version": "1.0.0"
+ },
+ "target": "https://www.highlandscoffee.com.vn/",
+ "date": "2026-12-05T20:43+07:00",
+ "options": {
+  "max_pages": 14,
+  "render": true,
+  "psi": false
+ },
+ "site": {
+  "robots": {
+   "status": 200,
+   "text": "User-agent: *\r\nDisallow: /admin/\r\nDisallow: /blocks/\r\nDisallow: /cache/\r\nDisallow: /db_backup/\r\nDisallow: /libraries/\r\nDisallow: /plugins/\r\nDisallow: /includes/  \r\nDisallow: /language/ \r\nDisallow: /rss/ \r\nDisallow: /vnt_firewall/\r\nAllow: /*.js$ \r\nAllow: /*.css$\r\n\r\n\r\n",
+   "bots": {
+    "OAI-SearchBot": {
+     "owner": "OpenAI",
+     "purpose": "search",
+     "allowed": true
+    },
+    "GPTBot": {
+     "owner": "OpenAI",
+     "purpose": "training",
+     "allowed": true
+    },
+    "ChatGPT-User": {
+     "owner": "OpenAI",
+     "purpose": "user",
+     "allowed": true
+    },
+    "Claude-SearchBot": {
+     "owner": "Anthropic",
+     "purpose": "search",
+     "allowed": true
+    },
+    "ClaudeBot": {
+     "owner": "Anthropic",
+     "purpose": "training",
+     "allowed": true
+    },
+    "Claude-User": {
+     "owner": "Anthropic",
+     "purpose": "user",
+     "allowed": true
+    },
+    "PerplexityBot": {
+     "owner": "Perplexity",
+     "purpose": "search",
+     "allowed": true
+    },
+    "Google-Extended": {
+     "owner": "Google",
+     "purpose": "training",
+     "allowed": true
+    },
+    "Googlebot": {
+     "owner": "Google",
+     "purpose": "search",
+     "allowed": true
+    },
+    "Bingbot": {
+     "owner": "Microsoft",
+     "purpose": "search",
+     "allowed": true
+    },
+    "Applebot-Extended": {
+     "owner": "Apple",
+     "purpose": "training",
+     "allowed": true
+    },
+    "CCBot": {
+     "owner": "Common Crawl",
+     "purpose": "training",
+     "allowed": true
+    },
+    "Bytespider": {
+     "owner": "ByteDance",
+     "purpose": "training",
+     "allowed": true
+    }
+   },
+   "sitemaps": []
+  },
+  "sitemap": {
+   "source": null,
+   "urls": 0,
+   "tried": [
+    "/sitemap.xml",
+    "/sitemap_index.xml",
+    "/wp-sitemap.xml",
+    "/sitemap"
+   ]
+  },
+  "llms": {
+   "status": 404,
+   "looks_valid": false
+  },
+  "https_redirect": {
+   "ok": true,
+   "evidence": "http:// -> HTTP 301 https://www.highlandscoffee.com.vn/"
+  },
+  "not_found": 404,
+  "probe": {
+   "browser": 200,
+   "codes": {
+    "OAI-SearchBot": 403,
+    "GPTBot": 403,
+    "ClaudeBot": 403,
+    "PerplexityBot": 403,
+    "Googlebot": 403
+   }
+  },
+  "render": null,
+  "psi": null,
+  "candidates_seen": 24,
+  "discovery": "links from home page",
+  "render_error": "the headless browser was served a bot check (e.g. Cloudflare), not the page"
+ },
+ "site_checks": [
+  {
+   "id": "X1",
+   "group": "site",
+   "severity": "medium",
+   "status": "pass",
+   "evidence": "robots.txt HTTP 200"
+  },
+  {
+   "id": "X2",
+   "group": "site",
+   "severity": "high",
+   "status": "fail",
+   "evidence": "sitemap: not found (0 URLs); tried /sitemap.xml, /sitemap_index.xml, /wp-sitemap.xml, /sitemap"
+  },
+  {
+   "id": "X3",
+   "group": "site",
+   "severity": "high",
+   "status": "pass",
+   "evidence": "robots.txt blocks search/answer crawlers: none; training-only crawlers blocked: none"
+  },
+  {
+   "id": "X4",
+   "group": "site",
+   "severity": "high",
+   "status": "unknown",
+   "evidence": "spoofed user-agent fetches: {'OAI-SearchBot': 403, 'GPTBot': 403, 'ClaudeBot': 403, 'PerplexityBot': 403, 'Googlebot': 403} (normal browser: 200). A firewall answers bot user-agents differently. Real crawlers verified by IP may still pass, so check the CDN/WAF bot settings (e.g. Cloudflare AI Crawl Control) before concluding."
+  },
+  {
+   "id": "X5",
+   "group": "site",
+   "severity": "low",
+   "status": "warn",
+   "evidence": "/llms.txt HTTP 404. Optional: no major engine has confirmed using it; Google ignores it."
+  },
+  {
+   "id": "X6",
+   "group": "site",
+   "severity": "medium",
+   "status": "pass",
+   "evidence": "http:// -> HTTP 301 https://www.highlandscoffee.com.vn/"
+  },
+  {
+   "id": "X7",
+   "group": "site",
+   "severity": "low",
+   "status": "pass",
+   "evidence": "random missing URL returns HTTP 404"
+  },
+  {
+   "id": "X8",
+   "group": "site",
+   "severity": "medium",
+   "status": "warn",
+   "evidence": "14 pages: 0 share a title, 6 share a description"
+  },
+  {
+   "id": "X9",
+   "group": "site",
+   "severity": "high",
+   "status": "unknown",
+   "evidence": "JavaScript rendering not compared: the headless browser was served a bot check (e.g. Cloudflare), not the page"
+  },
+  {
+   "id": "X10",
+   "group": "site",
+   "severity": "medium",
+   "status": "unknown",
+   "evidence": "speed not measured (run with --psi)"
+  }
+ ],
+ "pages": [
+  {
+   "url": "https://www.highlandscoffee.com.vn/",
+   "requested": "https://www.highlandscoffee.com.vn/",
+   "type": "home",
+   "status": 200,
+   "title": "Highlands Coffee - Đặt Giao Ngay 19001755",
+   "description": "Highlands Coffee - Thương Hiệu Cà Phê Tự Hào Sinh Ra Từ Đất Việt",
+   "h1": [],
+   "word_count": 227,
+   "schema_types": [],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='vi'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "'Highlands Coffee - Đặt Giao Ngay 19001755' (41 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "'Highlands Coffee - Thương Hiệu Cà Phê Tự Hào Sinh Ra Từ Đất Việt' (64 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "fail",
+     "evidence": "0 H1"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "order [3, 2, 3, 3, 3, 3, 3, 3]"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "18/18 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "og: title, description, image; missing -"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "21 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "227 words visible without JavaScript (floor 150 for home)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "fail",
+     "evidence": "no paragraph of 20+ words near the top: nothing an AI engine can quote as a direct answer"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "0 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "home page"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "home page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "fail",
+     "evidence": "no Organization/LocalBusiness schema: engines must guess who the business is"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "home page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "home page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "warn",
+     "evidence": "phone: 19001755 ; address-like text: none"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "no JSON-LD"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "no supported schema type to validate"
+    }
+   ],
+   "score": {
+    "score": 72,
+    "counted": 20,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/vn/san-pham.html",
+   "requested": "https://www.highlandscoffee.com.vn/vn/san-pham.html",
+   "type": "listing",
+   "status": 200,
+   "title": "Thực đơn | Highlands Coffee",
+   "description": "Thực Đơn Cà Phê Highlands Coffee - Đặt Giao Ngay 19001755",
+   "h1": [],
+   "word_count": 382,
+   "schema_types": [],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/vn/san-pham.html"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/vn/san-pham.html"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='vi'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "'Thực đơn | Highlands Coffee' (27 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "'Thực Đơn Cà Phê Highlands Coffee - Đặt Giao Ngay 19001755' (57 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "fail",
+     "evidence": "0 H1"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "order [3, 3, 3, 3]"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "12/12 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "fail",
+     "evidence": "og: none; missing title, description, image"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "18 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "382 words visible without JavaScript (floor 150 for listing)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "1 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "no JSON-LD"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "no supported schema type to validate"
+    }
+   ],
+   "score": {
+    "score": 83,
+    "counted": 18,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/vn/ca-phe.html",
+   "requested": "https://www.highlandscoffee.com.vn/vn/ca-phe.html",
+   "type": "page",
+   "status": 200,
+   "title": "Cà phê | Highlands Coffee",
+   "description": "Sự kết hợp hoàn hảo giữa hạt cà phê Robusta & Arabica thượng hạng được trồng trên những vùng cao nguyên Việt Nam màu mỡ, qua những bí quyết rang xay độc đáo, Highlands Coffee chúng tôi tự hào giới thiệu những dòng sản phẩm Cà phê mang hương vị đậm đà và tinh tế",
+   "h1": [],
+   "word_count": 546,
+   "schema_types": [],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/vn/ca-phe.html"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/vn/ca-phe.html"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='vi'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "'Cà phê | Highlands Coffee' (25 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "'Sự kết hợp hoàn hảo giữa hạt cà phê Robusta & Arabica thượng hạng được trồng trên những vùng cao nguyên Việt Nam màu mỡ,' (261 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "fail",
+     "evidence": "0 H1"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "order [2, 3, 3, 2, 2, 3, 3, 3]"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "13/13 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "fail",
+     "evidence": "og: none; missing title, description, image"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "21 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "546 words visible without JavaScript (floor 150 for page)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "review",
+     "evidence": "lead paragraph: 'Việt Nam tự hào sở hữu một di sản văn hóa cà phê giàu có, và 'Phin' chính là linh hồn, là nét văn hóa thưởng thức cà phê đã ăn sâu vào tiềm thức biết bao người Việt. Cà phê rang xay được chiết xuất chậm rãi từng giọt một'"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "1 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "0 question headings"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "no JSON-LD"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "no supported schema type to validate"
+    }
+   ],
+   "score": {
+    "score": 79,
+    "counted": 19,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/vn/ca-phe-dong-goi-1521446860.html",
+   "requested": "https://www.highlandscoffee.com.vn/vn/ca-phe-dong-goi-1521446860.html",
+   "type": "page",
+   "status": 200,
+   "title": "Cà phê đóng gói",
+   "description": "Bạn muốn trổ tài pha chế những ly cà phê đậm đà, thơm ngon ngay tại nhà; hay chỉ đơn giản là đang tìm một món quà không quá cầu kì, nhưng đậm chất nghĩa tình dành cho những người bạn quan tâm. Vậy thì dòng sản phẩm Cà phê đóng gói đa dạng về thể loại tại Highlands Coffee sẽ là một gợi ý hay ho đáng để bạn lưu tâm đấy.",
+   "h1": [
+    "Cà Phê Đóng Gói"
+   ],
+   "word_count": 641,
+   "schema_types": [],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/vn/ca-phe-dong-goi-1521446860.html"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/vn/ca-phe-dong-goi-152144"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='vi'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "'Cà phê đóng gói' (15 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "'Bạn muốn trổ tài pha chế những ly cà phê đậm đà, thơm ngon ngay tại nhà; hay chỉ đơn giản là đang tìm một món quà không ' (319 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "1 H1: Cà Phê Đóng Gói"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "warn",
+     "evidence": "order [1, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3, 3]; skips ['H1->H3']"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "28/28 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "fail",
+     "evidence": "og: none; missing title, description, image"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "39 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "641 words visible without JavaScript (floor 150 for page)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "review",
+     "evidence": "lead paragraph: 'Đôi khi, niềm vui chỉ đơn giản là được thưởng thức một món ăn vừa quen vừa lạ, vừa đủ để làm ấm lòng mà không quá cầu kỳ. Với sự kết hợp tinh tế giữa lớp vỏ bánh nướng vàng óng và phần nhân được chăm chút kỹ lưỡng, Bánh '"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "3 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "0 question headings"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "no JSON-LD"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "no supported schema type to validate"
+    }
+   ],
+   "score": {
+    "score": 85,
+    "counted": 19,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/en/",
+   "requested": "https://www.highlandscoffee.com.vn/en/main.html",
+   "type": "page",
+   "status": 200,
+   "title": "Highlands Coffee",
+   "description": "Highlands Coffee",
+   "h1": [],
+   "word_count": 178,
+   "schema_types": [],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/en/"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/en/"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='en'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "'Highlands Coffee' (16 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "'Highlands Coffee' (16 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "fail",
+     "evidence": "0 H1"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "order [3, 2, 3, 3, 3, 3, 3, 3]"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "34/34 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "og: title, description, image; missing -"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "19 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "178 words visible without JavaScript (floor 150 for page)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "fail",
+     "evidence": "no paragraph of 20+ words near the top: nothing an AI engine can quote as a direct answer"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "0 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "1 question headings: 'WHAT HIGHLANDS COFFEE OFFER'"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "no JSON-LD"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "no supported schema type to validate"
+    }
+   ],
+   "score": {
+    "score": 77,
+    "counted": 19,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang.html",
+   "requested": "https://www.highlandscoffee.com.vn/he-thong-cua-hang.html",
+   "type": "page",
+   "status": 200,
+   "title": "Tìm quán cà phê | Highlands Coffee - Đặt Giao Ngay 19001755",
+   "description": "Tìm quán cà phê - Highlands Coffee - Đặt Giao Ngay 19001755",
+   "h1": [],
+   "word_count": 433,
+   "schema_types": [],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang.html"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang.html"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='vi'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "'Tìm quán cà phê | Highlands Coffee - Đặt Giao Ngay 19001755' (59 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "'Tìm quán cà phê - Highlands Coffee - Đặt Giao Ngay 19001755' (59 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "fail",
+     "evidence": "0 H1"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "na",
+     "evidence": "order []"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "8/8 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "fail",
+     "evidence": "og: none; missing title, description, image"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "18 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "433 words visible without JavaScript (floor 150 for page)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "fail",
+     "evidence": "no paragraph of 20+ words near the top: nothing an AI engine can quote as a direct answer"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "0 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "0 question headings"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "19 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "no JSON-LD"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "no supported schema type to validate"
+    }
+   ],
+   "score": {
+    "score": 74,
+    "counted": 18,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/en/news-highlands-coffee.html",
+   "requested": "https://www.highlandscoffee.com.vn/en/news-highlands-coffee.html",
+   "type": "listing",
+   "status": 200,
+   "title": "News | Highlands Coffee",
+   "description": "Highlands Coffee",
+   "h1": [
+    "News"
+   ],
+   "word_count": 159,
+   "schema_types": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/en/news-highlands-coffee.html"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/en/news-highlands-coffee."
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='en'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "'News | Highlands Coffee' (23 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "'Highlands Coffee' (16 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "1 H1: News"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "na",
+     "evidence": "order [1]"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "8/8 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "warn",
+     "evidence": "og: title, description; missing image"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "19 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "159 words visible without JavaScript (floor 150 for listing)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "0 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "2 JSON-LD blocks parse"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "types ['BreadcrumbList', 'WebSite']"
+    }
+   ],
+   "score": {
+    "score": 93,
+    "counted": 17,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/en/product.html",
+   "requested": "https://www.highlandscoffee.com.vn/en/product.html",
+   "type": "listing",
+   "status": 200,
+   "title": "Menu | Highlands Coffee",
+   "description": "Menu of Highlands Coffee",
+   "h1": [],
+   "word_count": 301,
+   "schema_types": [],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/en/product.html"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/en/product.html"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='en'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "'Menu | Highlands Coffee' (23 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "'Menu of Highlands Coffee' (24 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "fail",
+     "evidence": "0 H1"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "order [3, 3, 3, 3]"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "12/12 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "fail",
+     "evidence": "og: none; missing title, description, image"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "19 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "301 words visible without JavaScript (floor 150 for listing)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "1 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "no JSON-LD"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "no supported schema type to validate"
+    }
+   ],
+   "score": {
+    "score": 80,
+    "counted": 18,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/en/customer-service.html",
+   "requested": "https://www.highlandscoffee.com.vn/en/customer-service.html",
+   "type": "page",
+   "status": 200,
+   "title": "CUSTOMER SERVICE",
+   "description": "Let us know!We want your visit to Highlands Coffee to be a highlight of your day.Let us know how we're doing.We love your feedback, so let us know at customerservice@highlandscoffee.com.vn",
+   "h1": [
+    "CUSTOMER SERVICE"
+   ],
+   "word_count": 235,
+   "schema_types": [],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/en/customer-service.html"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/en/customer-service.html"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='en'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "'CUSTOMER SERVICE' (16 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "'Let us know!We want your visit to Highlands Coffee to be a highlight of your day.Let us know how we're doing.We love you' (188 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "1 H1: CUSTOMER SERVICE"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "na",
+     "evidence": "order [1]"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "11/11 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "fail",
+     "evidence": "og: none; missing title, description, image"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "22 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "235 words visible without JavaScript (floor 150 for page)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "review",
+     "evidence": "lead paragraph: 'Don’t keep it to yourself, share with us what you want to make our Highlands Coffee ® a better place.'"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "4 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "0 question headings"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "no JSON-LD"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "no supported schema type to validate"
+    }
+   ],
+   "score": {
+    "score": 86,
+    "counted": 18,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/vn/tin-tuc.html",
+   "requested": "https://www.highlandscoffee.com.vn/vn/tin-tuc.html",
+   "type": "listing",
+   "status": 200,
+   "title": "Tin tức | Highlands Coffee",
+   "description": "Highlands Coffee - Thương Hiệu Cà Phê Tự Hào Sinh Ra Từ Đất Việt",
+   "h1": [
+    "Tin tức"
+   ],
+   "word_count": 180,
+   "schema_types": [
+    "BreadcrumbList",
+    "ListItem",
+    "WebSite"
+   ],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/vn/tin-tuc.html"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/vn/tin-tuc.html"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='vi'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "'Tin tức | Highlands Coffee' (26 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "'Highlands Coffee - Thương Hiệu Cà Phê Tự Hào Sinh Ra Từ Đất Việt' (64 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "1 H1: Tin tức"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "na",
+     "evidence": "order [1]"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "8/8 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "warn",
+     "evidence": "og: title, description; missing image"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "19 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "180 words visible without JavaScript (floor 150 for listing)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "0 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "listing page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "2 JSON-LD blocks parse"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "types ['BreadcrumbList', 'WebSite']"
+    }
+   ],
+   "score": {
+    "score": 96,
+    "counted": 17,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html",
+   "requested": "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html",
+   "type": "page",
+   "status": 200,
+   "title": "Cà Phê Phin Truyền Thống | Highlands Coffee",
+   "description": "Việt Nam tự hào sở hữu một di sản văn hóa cà phê truyền thống giàu có, và 'Phin' chính là linh hồn, là nét văn hóa thưởng thức cà phê đã ăn sâu vào tiềm thức biết bao người Việt. Cà phê rang xay được chiết xuất chậm rãi từng giọt một thông qua dụng cụ lọc bằng kim loại có tên là 'Phin', cũng giống như thể hiện sự sâu sắc trong từng suy nghĩ và chân thành trong những mối quan hệ hiện hữu. Bạn có thể tùy thích lựa chọn uống nóng hoặc dùng chung với đá, có hoặc không có sữa đặc. Highlands Coffee tự hào phục vụ cà phê Việt theo cách truyền thống của người Việt.",
+   "h1": [
+    "Cà Phê Truyền Thống"
+   ],
+   "word_count": 545,
+   "schema_types": [],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.ht"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='vi'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "'Cà Phê Phin Truyền Thống | Highlands Coffee' (43 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "'Việt Nam tự hào sở hữu một di sản văn hóa cà phê truyền thống giàu có, và 'Phin' chính là linh hồn, là nét văn hóa thưởn' (563 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "1 H1: Cà Phê Truyền Thống"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "warn",
+     "evidence": "order [1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2]; skips ['H1->H3']"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "24/24 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "fail",
+     "evidence": "og: none; missing title, description, image"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "32 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "545 words visible without JavaScript (floor 150 for page)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "review",
+     "evidence": "lead paragraph: 'Việt Nam tự hào sở hữu một di sản văn hóa cà phê giàu có, và 'Phin' chính là linh hồn, là nét văn hóa thưởng thức cà phê đã ăn sâu vào tiềm thức biết bao người Việt. Cà phê rang xay được chiết xuất chậm rãi từng giọt một'"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "2 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "0 question headings"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "no JSON-LD"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "no supported schema type to validate"
+    }
+   ],
+   "score": {
+    "score": 85,
+    "counted": 19,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/vn/nghe-nghiep.html",
+   "requested": "https://www.highlandscoffee.com.vn/vn/nghe-nghiep.html",
+   "type": "page",
+   "status": 200,
+   "title": "NGHỀ NGHIỆP",
+   "description": "Start a career wit Highlands CoffeeHighlands Coffee is growing fast and is always on the lookout for excellent candidates with a desire to excel and a passion for success. We welcome you to join our ...",
+   "h1": [
+    "NGHỀ NGHIỆP"
+   ],
+   "word_count": 412,
+   "schema_types": [],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/vn/nghe-nghiep.html"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/vn/nghe-nghiep.html"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='vi'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "'NGHỀ NGHIỆP' (11 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "'Start a career wit Highlands CoffeeHighlands Coffee is growing fast and is always on the lookout for excellent candidate' (202 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "1 H1: NGHỀ NGHIỆP"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "na",
+     "evidence": "order [1]"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "12/12 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "fail",
+     "evidence": "og: none; missing title, description, image"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "19 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "412 words visible without JavaScript (floor 150 for page)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "review",
+     "evidence": "lead paragraph: 'Chúng mình biết rằng để thành công, bạn muốn làm việc với những đồng nghiệp tuyệt vời, tận hưởng những khoảng thời gian đẹp nhất, hiệu quả nhất, thể hiện được tài năng, đam mê của mình và được là chính mình nhất. Tại cộn'"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "3 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "0 question headings"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "no JSON-LD"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "no supported schema type to validate"
+    }
+   ],
+   "score": {
+    "score": 82,
+    "counted": 18,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/vn/dich-vu.html",
+   "requested": "https://www.highlandscoffee.com.vn/vn/dich-vu.html",
+   "type": "page",
+   "status": 200,
+   "title": "DỊCH VỤ",
+   "description": "Let us know!We want your visit to Highlands Coffee to be a highlight of your day.Let us know how we're doing.We love your feedback, so let us know at customerservice@highlandscoffee.com.vn",
+   "h1": [
+    "DỊCH VỤ"
+   ],
+   "word_count": 291,
+   "schema_types": [],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/vn/dich-vu.html"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/vn/dich-vu.html"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='vi'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "'DỊCH VỤ' (7 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "'Let us know!We want your visit to Highlands Coffee to be a highlight of your day.Let us know how we're doing.We love you' (188 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "1 H1: DỊCH VỤ"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "na",
+     "evidence": "order [1]"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "11/11 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "fail",
+     "evidence": "og: none; missing title, description, image"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "20 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "291 words visible without JavaScript (floor 150 for page)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "review",
+     "evidence": "lead paragraph: 'Highlands Coffee ® là không gian của chúng mình nên mọi thứ ở đây đều vì sự thoải mái của chúng mình.'"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "5 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "0 question headings"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "no JSON-LD"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "no supported schema type to validate"
+    }
+   ],
+   "score": {
+    "score": 82,
+    "counted": 18,
+    "total": 26
+   }
+  },
+  {
+   "url": "https://www.highlandscoffee.com.vn/vn/phindi-ca-phe-phin-the-he-moi.html",
+   "requested": "https://www.highlandscoffee.com.vn/vn/phindi-ca-phe-phin-the-he-moi.html",
+   "type": "page",
+   "status": 200,
+   "title": "PHINDI - CA PHE PHIN THE HE MOI",
+   "description": "Một thế hệ Cà Phê Phin Việt Nam hoàn toàn mới, phục vụ cho thế hệ trẻ đầy nhiệt huyết, độc lập và sáng tạo. Vẫn mang trong mình tinh tuý chắt lọc từ Cà Phê Phin Việt Nam nhưng êm chất Phin, kết hợp độc đáo cùng những vị...",
+   "h1": [
+    "PhinĐI"
+   ],
+   "word_count": 530,
+   "schema_types": [],
+   "checks": [
+    {
+     "id": "C1",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "HTTP 200"
+    },
+    {
+     "id": "C2",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "meta robots='index, follow', X-Robots-Tag='-'"
+    },
+    {
+     "id": "C3",
+     "group": "crawl",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "canonical=https://www.highlandscoffee.com.vn/vn/phindi-ca-phe-phin-the-he-moi.html"
+    },
+    {
+     "id": "C4",
+     "group": "crawl",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "https://www.highlandscoffee.com.vn/vn/phindi-ca-phe-phin-the"
+    },
+    {
+     "id": "C5",
+     "group": "crawl",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "<html lang='vi'>"
+    },
+    {
+     "id": "O1",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "'PHINDI - CA PHE PHIN THE HE MOI' (31 chars)"
+    },
+    {
+     "id": "O2",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "'Một thế hệ Cà Phê Phin Việt Nam hoàn toàn mới, phục vụ cho thế hệ trẻ đầy nhiệt huyết, độc lập và sáng tạo. Vẫn mang tro' (222 chars)"
+    },
+    {
+     "id": "O3",
+     "group": "onpage",
+     "severity": "high",
+     "status": "pass",
+     "evidence": "1 H1: PhinĐI"
+    },
+    {
+     "id": "O4",
+     "group": "onpage",
+     "severity": "low",
+     "status": "warn",
+     "evidence": "order [1, 3, 3, 3, 2, 3, 3, 3, 3, 3, 3, 3]; skips ['H1->H3']"
+    },
+    {
+     "id": "O5",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "24/24 images have an alt attribute"
+    },
+    {
+     "id": "O6",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=yes"
+    },
+    {
+     "id": "O7",
+     "group": "onpage",
+     "severity": "low",
+     "status": "fail",
+     "evidence": "og: none; missing title, description, image"
+    },
+    {
+     "id": "O8",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "32 distinct internal links"
+    },
+    {
+     "id": "O9",
+     "group": "onpage",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "530 words visible without JavaScript (floor 150 for page)"
+    },
+    {
+     "id": "G1",
+     "group": "geo",
+     "severity": "high",
+     "status": "review",
+     "evidence": "lead paragraph: 'Việt Nam tự hào sở hữu một di sản văn hóa cà phê giàu có, và 'Phin' chính là linh hồn, là nét văn hóa thưởng thức cà phê đã ăn sâu vào tiềm thức biết bao người Việt. Cà phê rang xay được chiết xuất chậm rãi từng giọt một'"
+    },
+    {
+     "id": "G2",
+     "group": "geo",
+     "severity": "medium",
+     "status": "pass",
+     "evidence": "1 paragraphs; 0 longer than 150 words"
+    },
+    {
+     "id": "G3",
+     "group": "geo",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "0 question headings"
+    },
+    {
+     "id": "G4",
+     "group": "geo",
+     "severity": "low",
+     "status": "pass",
+     "evidence": "16 lists, 0 tables"
+    },
+    {
+     "id": "G5",
+     "group": "geo",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "G6",
+     "group": "geo",
+     "severity": "high",
+     "status": "na",
+     "evidence": "entity schema checked on the home page"
+    },
+    {
+     "id": "T1",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T2",
+     "group": "trust",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "page page"
+    },
+    {
+     "id": "T3",
+     "group": "trust",
+     "severity": "medium",
+     "status": "warn",
+     "evidence": "about link: yes, contact link: no"
+    },
+    {
+     "id": "T4",
+     "group": "trust",
+     "severity": "low",
+     "status": "na",
+     "evidence": "checked on home and contact pages"
+    },
+    {
+     "id": "S1",
+     "group": "schema",
+     "severity": "high",
+     "status": "warn",
+     "evidence": "no JSON-LD"
+    },
+    {
+     "id": "S2",
+     "group": "schema",
+     "severity": "medium",
+     "status": "na",
+     "evidence": "no supported schema type to validate"
+    }
+   ],
+   "score": {
+    "score": 85,
+    "counted": 19,
+    "total": 26
+   }
+  }
+ ],
+ "scores": {
+  "overall": {
+   "score": 82,
+   "counted": 264,
+   "total": 374
+  },
+  "groups": {
+   "crawl": {
+    "score": 100,
+    "counted": 70,
+    "total": 70
+   },
+   "onpage": {
+    "score": 82,
+    "counted": 120,
+    "total": 126
+   },
+   "geo": {
+    "score": 68,
+    "counted": 36,
+    "total": 84
+   },
+   "trust": {
+    "score": 50,
+    "counted": 15,
+    "total": 56
+   },
+   "schema": {
+    "score": 61,
+    "counted": 16,
+    "total": 28
+   },
+   "site": {
+    "score": 68,
+    "counted": 7,
+    "total": 10
+   }
+  }
+ },
+ "issues": [
+  {
+   "id": "O3",
+   "group": "onpage",
+   "severity": "high",
+   "status": "fail",
+   "pages": [
+    "https://www.highlandscoffee.com.vn/",
+    "https://www.highlandscoffee.com.vn/vn/san-pham.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe.html",
+    "https://www.highlandscoffee.com.vn/en/",
+    "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang.html",
+    "https://www.highlandscoffee.com.vn/en/product.html"
+   ],
+   "evidence": [
+    "0 H1"
+   ]
+  },
+  {
+   "id": "G1",
+   "group": "geo",
+   "severity": "high",
+   "status": "fail",
+   "pages": [
+    "https://www.highlandscoffee.com.vn/",
+    "https://www.highlandscoffee.com.vn/en/",
+    "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang.html"
+   ],
+   "evidence": [
+    "no paragraph of 20+ words near the top: nothing an AI engine can quote as a direct answer"
+   ]
+  },
+  {
+   "id": "X2",
+   "group": "site",
+   "severity": "high",
+   "status": "fail",
+   "pages": [
+    "(site)"
+   ],
+   "evidence": [
+    "sitemap: not found (0 URLs); tried /sitemap.xml, /sitemap_index.xml, /wp-sitemap.xml, /sitemap"
+   ]
+  },
+  {
+   "id": "G6",
+   "group": "geo",
+   "severity": "high",
+   "status": "fail",
+   "pages": [
+    "https://www.highlandscoffee.com.vn/"
+   ],
+   "evidence": [
+    "no Organization/LocalBusiness schema: engines must guess who the business is"
+   ]
+  },
+  {
+   "id": "O7",
+   "group": "onpage",
+   "severity": "low",
+   "status": "fail",
+   "pages": [
+    "https://www.highlandscoffee.com.vn/vn/san-pham.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe-dong-goi-1521446860.html",
+    "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang.html",
+    "https://www.highlandscoffee.com.vn/en/news-highlands-coffee.html",
+    "https://www.highlandscoffee.com.vn/en/product.html",
+    "https://www.highlandscoffee.com.vn/en/customer-service.html",
+    "https://www.highlandscoffee.com.vn/vn/tin-tuc.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html",
+    "https://www.highlandscoffee.com.vn/vn/nghe-nghiep.html",
+    "https://www.highlandscoffee.com.vn/vn/dich-vu.html",
+    "https://www.highlandscoffee.com.vn/vn/phindi-ca-phe-phin-the-he-moi.html"
+   ],
+   "evidence": [
+    "og: none; missing title, description, image",
+    "og: title, description; missing image"
+   ]
+  },
+  {
+   "id": "S1",
+   "group": "schema",
+   "severity": "high",
+   "status": "warn",
+   "pages": [
+    "https://www.highlandscoffee.com.vn/",
+    "https://www.highlandscoffee.com.vn/vn/san-pham.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe-dong-goi-1521446860.html",
+    "https://www.highlandscoffee.com.vn/en/",
+    "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang.html",
+    "https://www.highlandscoffee.com.vn/en/product.html",
+    "https://www.highlandscoffee.com.vn/en/customer-service.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html",
+    "https://www.highlandscoffee.com.vn/vn/nghe-nghiep.html",
+    "https://www.highlandscoffee.com.vn/vn/dich-vu.html",
+    "https://www.highlandscoffee.com.vn/vn/phindi-ca-phe-phin-the-he-moi.html"
+   ],
+   "evidence": [
+    "no JSON-LD"
+   ]
+  },
+  {
+   "id": "O1",
+   "group": "onpage",
+   "severity": "high",
+   "status": "warn",
+   "pages": [
+    "https://www.highlandscoffee.com.vn/vn/nghe-nghiep.html",
+    "https://www.highlandscoffee.com.vn/vn/dich-vu.html"
+   ],
+   "evidence": [
+    "'NGHỀ NGHIỆP' (11 chars)",
+    "'DỊCH VỤ' (7 chars)"
+   ]
+  },
+  {
+   "id": "T3",
+   "group": "trust",
+   "severity": "medium",
+   "status": "warn",
+   "pages": [
+    "https://www.highlandscoffee.com.vn/",
+    "https://www.highlandscoffee.com.vn/vn/san-pham.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe-dong-goi-1521446860.html",
+    "https://www.highlandscoffee.com.vn/en/",
+    "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang.html",
+    "https://www.highlandscoffee.com.vn/en/news-highlands-coffee.html",
+    "https://www.highlandscoffee.com.vn/en/product.html",
+    "https://www.highlandscoffee.com.vn/en/customer-service.html",
+    "https://www.highlandscoffee.com.vn/vn/tin-tuc.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html",
+    "https://www.highlandscoffee.com.vn/vn/nghe-nghiep.html",
+    "https://www.highlandscoffee.com.vn/vn/dich-vu.html",
+    "https://www.highlandscoffee.com.vn/vn/phindi-ca-phe-phin-the-he-moi.html"
+   ],
+   "evidence": [
+    "about link: yes, contact link: no"
+   ]
+  },
+  {
+   "id": "O2",
+   "group": "onpage",
+   "severity": "medium",
+   "status": "warn",
+   "pages": [
+    "https://www.highlandscoffee.com.vn/vn/ca-phe.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe-dong-goi-1521446860.html",
+    "https://www.highlandscoffee.com.vn/en/",
+    "https://www.highlandscoffee.com.vn/en/news-highlands-coffee.html",
+    "https://www.highlandscoffee.com.vn/en/product.html",
+    "https://www.highlandscoffee.com.vn/en/customer-service.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html",
+    "https://www.highlandscoffee.com.vn/vn/nghe-nghiep.html",
+    "https://www.highlandscoffee.com.vn/vn/dich-vu.html",
+    "https://www.highlandscoffee.com.vn/vn/phindi-ca-phe-phin-the-he-moi.html"
+   ],
+   "evidence": [
+    "'Sự kết hợp hoàn hảo giữa hạt cà phê Robusta & Arabica thượng hạng được trồng trên những vùng cao nguyên Việt Nam màu mỡ,' (261 chars)",
+    "'Bạn muốn trổ tài pha chế những ly cà phê đậm đà, thơm ngon ngay tại nhà; hay chỉ đơn giản là đang tìm một món quà không ' (319 chars)",
+    "'Highlands Coffee' (16 chars)"
+   ]
+  },
+  {
+   "id": "G3",
+   "group": "geo",
+   "severity": "medium",
+   "status": "warn",
+   "pages": [
+    "https://www.highlandscoffee.com.vn/vn/ca-phe.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe-dong-goi-1521446860.html",
+    "https://www.highlandscoffee.com.vn/vn/he-thong-cua-hang.html",
+    "https://www.highlandscoffee.com.vn/en/customer-service.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html",
+    "https://www.highlandscoffee.com.vn/vn/nghe-nghiep.html",
+    "https://www.highlandscoffee.com.vn/vn/dich-vu.html",
+    "https://www.highlandscoffee.com.vn/vn/phindi-ca-phe-phin-the-he-moi.html"
+   ],
+   "evidence": [
+    "0 question headings"
+   ]
+  },
+  {
+   "id": "X8",
+   "group": "site",
+   "severity": "medium",
+   "status": "warn",
+   "pages": [
+    "(site)"
+   ],
+   "evidence": [
+    "14 pages: 0 share a title, 6 share a description"
+   ]
+  },
+  {
+   "id": "O4",
+   "group": "onpage",
+   "severity": "low",
+   "status": "warn",
+   "pages": [
+    "https://www.highlandscoffee.com.vn/vn/ca-phe-dong-goi-1521446860.html",
+    "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html",
+    "https://www.highlandscoffee.com.vn/vn/phindi-ca-phe-phin-the-he-moi.html"
+   ],
+   "evidence": [
+    "order [1, 3, 3, 3, 3, 3, 3, 3, 3, 2, 3, 3]; skips ['H1->H3']",
+    "order [1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 2]; skips ['H1->H3']",
+    "order [1, 3, 3, 3, 2, 3, 3, 3, 3, 3, 3, 3]; skips ['H1->H3']"
+   ]
+  },
+  {
+   "id": "X5",
+   "group": "site",
+   "severity": "low",
+   "status": "warn",
+   "pages": [
+    "(site)"
+   ],
+   "evidence": [
+    "/llms.txt HTTP 404. Optional: no major engine has confirmed using it; Google ignores it."
+   ]
+  },
+  {
+   "id": "T4",
+   "group": "trust",
+   "severity": "low",
+   "status": "warn",
+   "pages": [
+    "https://www.highlandscoffee.com.vn/"
+   ],
+   "evidence": [
+    "phone: 19001755 ; address-like text: none"
+   ]
+  }
+ ],
+ "unknown": [
+  "X4: spoofed user-agent fetches: {'OAI-SearchBot': 403, 'GPTBot': 403, 'ClaudeBot': 403, 'PerplexityBot': 403, 'Googlebot': 403} (normal browser: 200). A firewall answers bot user-agents differently. Real crawlers verified by IP may still pass, so check the CDN/WAF bot settings (e.g. Cloudflare AI Crawl Control) before concluding.",
+  "X9: JavaScript rendering not compared: the headless browser was served a bot check (e.g. Cloudflare), not the page",
+  "X10: speed not measured (run with --psi)"
+ ],
+ "needs_review": [
+  {
+   "page": "https://www.highlandscoffee.com.vn/vn/ca-phe.html",
+   "id": "G1",
+   "evidence": "lead paragraph: 'Việt Nam tự hào sở hữu một di sản văn hóa cà phê giàu có, và 'Phin' chính là linh hồn, là nét văn hóa thưởng thức cà phê đã ăn sâu vào tiềm thức biết bao người Việt. Cà phê rang xay được chiết xuất chậm rãi từng giọt một'"
+  },
+  {
+   "page": "https://www.highlandscoffee.com.vn/vn/ca-phe-dong-goi-1521446860.html",
+   "id": "G1",
+   "evidence": "lead paragraph: 'Đôi khi, niềm vui chỉ đơn giản là được thưởng thức một món ăn vừa quen vừa lạ, vừa đủ để làm ấm lòng mà không quá cầu kỳ. Với sự kết hợp tinh tế giữa lớp vỏ bánh nướng vàng óng và phần nhân được chăm chút kỹ lưỡng, Bánh '"
+  },
+  {
+   "page": "https://www.highlandscoffee.com.vn/en/customer-service.html",
+   "id": "G1",
+   "evidence": "lead paragraph: 'Don’t keep it to yourself, share with us what you want to make our Highlands Coffee ® a better place.'"
+  },
+  {
+   "page": "https://www.highlandscoffee.com.vn/vn/ca-phe-truyen-thong.html",
+   "id": "G1",
+   "evidence": "lead paragraph: 'Việt Nam tự hào sở hữu một di sản văn hóa cà phê giàu có, và 'Phin' chính là linh hồn, là nét văn hóa thưởng thức cà phê đã ăn sâu vào tiềm thức biết bao người Việt. Cà phê rang xay được chiết xuất chậm rãi từng giọt một'"
+  },
+  {
+   "page": "https://www.highlandscoffee.com.vn/vn/nghe-nghiep.html",
+   "id": "G1",
+   "evidence": "lead paragraph: 'Chúng mình biết rằng để thành công, bạn muốn làm việc với những đồng nghiệp tuyệt vời, tận hưởng những khoảng thời gian đẹp nhất, hiệu quả nhất, thể hiện được tài năng, đam mê của mình và được là chính mình nhất. Tại cộn'"
+  },
+  {
+   "page": "https://www.highlandscoffee.com.vn/vn/dich-vu.html",
+   "id": "G1",
+   "evidence": "lead paragraph: 'Highlands Coffee ® là không gian của chúng mình nên mọi thứ ở đây đều vì sự thoải mái của chúng mình.'"
+  },
+  {
+   "page": "https://www.highlandscoffee.com.vn/vn/phindi-ca-phe-phin-the-he-moi.html",
+   "id": "G1",
+   "evidence": "lead paragraph: 'Việt Nam tự hào sở hữu một di sản văn hóa cà phê giàu có, và 'Phin' chính là linh hồn, là nét văn hóa thưởng thức cà phê đã ăn sâu vào tiềm thức biết bao người Việt. Cà phê rang xay được chiết xuất chậm rãi từng giọt một'"
+  }
+ ],
+ "competitors": []
+}
