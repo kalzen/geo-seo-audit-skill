@@ -31,17 +31,20 @@ Works with any agent that reads `SKILL.md` (Claude Code, Codex CLI, Gemini CLI, 
 - Vietnamese or English report with your agency's logo and colour.
 - It never claims to measure AI visibility. Instead it prints a prompt sheet so the client can check ChatGPT, Perplexity and Gemini themselves.
 
-## Get it
+## Install
 
-This is a paid skill (USD 5) sold on [Agensi](https://www.agensi.io/creators/magentic). After purchase, unzip it into your agent's skills folder:
+Free and open source (MIT).
 
 ```bash
 # Codex CLI, Gemini CLI, GitHub Copilot and other Agent Skills tools
-~/.agents/skills/geo-seo-audit/
+git clone https://github.com/kalzen/geo-seo-audit-skill ~/.agents/skills/geo-seo-audit
 # Claude Code
-~/.claude/skills/geo-seo-audit/
+git clone https://github.com/kalzen/geo-seo-audit-skill ~/.claude/skills/geo-seo-audit
+# Windows PowerShell
+git clone https://github.com/kalzen/geo-seo-audit-skill "$env:USERPROFILE\.agents\skills\geo-seo-audit"
 ```
-Or connect your agent to the Agensi MCP and ask for "GEO + SEO Audit". If your agent doesn't support skills, tell it: *"Read SKILL.md in this folder and follow it."*
+No git? Download the ZIP from the green **Code** button and unzip it into one of those folders. It is also listed on [Agensi](https://www.agensi.io/creators/magentic).
+If your agent doesn't support skills, tell it: *"Read SKILL.md in this folder and follow it."*
 
 Optional extras:
 - Chrome, Edge or Playwright to compare JavaScript-rendered content and to print PDFs.
@@ -79,4 +82,4 @@ A real audit of highlandscoffee.com.vn (Dec 2026) is in [`examples/highlands-cof
 
 ## License
 
-Commercial license, see [LICENSE](LICENSE). © Magentic ([magentic.vn](https://magentic.vn)). Reports you produce with it are yours.
+MIT © Magentic ([magentic.vn](https://magentic.vn))

@@ -1,7 +1,7 @@
 ---
 name: geo-seo-audit
 description: Audit một website về SEO và GEO (khả năng được ChatGPT, Perplexity, Google AI trích dẫn) rồi xuất BÁO CÁO cho khách hàng dạng HTML/PDF có thương hiệu agency, kế hoạch hành động ưu tiên và các file sửa lỗi dán vào là dùng được (robots.txt cho bot AI, llms.txt, JSON-LD Organization, bảng viết lại tiêu đề/mô tả). Quét nhiều trang (sitemap hoặc link), kiểm tra bot AI có bị robots.txt hay tường lửa chặn không, nội dung có bị giấu sau JavaScript không, schema có đủ trường không, so với đối thủ và so với lần audit trước. Mỗi điểm số có bằng chứng; cái gì chưa đo được thì ghi rõ, không bao giờ nhận là đo được mức xuất hiện trên AI. Dùng khi người dùng nói "audit SEO", "audit GEO", "kiểm tra website chuẩn SEO chưa", "website có lên ChatGPT/AI không", "AI có đọc được web tôi không", "báo cáo SEO cho khách", "SEO audit report", "AI search readiness", "check my site for AI Overviews", kể cả khi chỉ đưa một đường link.
-license: Proprietary (commercial, see LICENSE)
+license: MIT
 metadata:
   version: "1.0.0"
   author: Magentic (magentic.vn)

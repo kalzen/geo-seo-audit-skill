@@ -34,7 +34,7 @@ from fixes import write_fixes  # noqa: E402
 from parse import parse_page  # noqa: E402
 
 VERSION = "1.0.0"
-UA = "Mozilla/5.0 (compatible; geo-seo-audit/1.0; +https://magentic.vn)"
+UA = "Mozilla/5.0 (compatible; geo-seo-audit/1.0; +https://github.com/kalzen/geo-seo-audit-skill)"
 BROWSER_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) "
               "Chrome/131.0 Safari/537.36")
 SKIP_PATH = re.compile(r"/cdn-cgi/|/wp-admin/|/wp-json/|/cart|/gio-hang|/login|/dang-nhap|/search|/tim-kiem|\?", re.I)
